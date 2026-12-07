@@ -263,6 +263,12 @@ Back-office des catégories et des tags, messages de validation en français, pa
 
 ![Réponse 422 de GET /api/posts?per_page=500, avec le message en français](screenshots/s13-postman-422.png)
 
+### Session 14
+
+![Postman : POST /api/posts avec un jeton Bearer, onglet Body, réponse 201 Created](screenshots/s14-postman-201.png)
+
+![Postman : PUT sur l'article d'un autre auteur, réponse 403](screenshots/s14-postman-403.png)
+
 ## Choix d'architecture
 
 ### Pourquoi les écritures de l'API passent par PostPolicy
