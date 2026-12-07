@@ -8,6 +8,14 @@ Auteur : Balkis Riahi, groupe MDW33.
 
 Mini-CMS est une petite plateforme de publication construite au fil du semestre : un site public qui présente les articles publiés, un back-office authentifié pour les écrire, et une API JSON pour les lire et les modifier depuis un autre client. Le projet utilise Laravel 13, Blade, SQLite et Pest, sans starter kit : l'authentification, les rôles, les Policies et les Resources sont écrits à la main.
 
+## État actuel (tag lab-08)
+
+- `GET /api/categories` et `GET /api/categories/{category}`, avec le nombre d'articles publiés de chaque catégorie.
+- `GET /api/posts?category=<slug>&tag=<slug>` : filtres par catégorie et par tag, comparaison exacte, slug inconnu refusé (422).
+- `POST /api/login` renvoie un jeton Sanctum ; `POST /api/logout` le révoque.
+- `POST`, `PUT/PATCH` et `DELETE /api/posts` protégés par `auth:sanctum`, avec les mêmes Form Requests et la même `PostPolicy` que le site (401, 403 et 422 en JSON).
+- Tests Pest `ApiReadTest` et `ApiWriteTest`.
+
 ## Fonctionnalités
 
 - Site public : liste des articles publiés, détail d'un article, articles d'une catégorie, articles d'un tag, archives par année, pagination, page À propos et page de l'heure.
