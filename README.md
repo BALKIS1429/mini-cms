@@ -8,13 +8,14 @@ Auteur : Balkis Riahi, groupe MDW33.
 
 Mini-CMS est une petite plateforme de publication construite au fil du semestre : un site public qui présente les articles publiés, un back-office authentifié pour les écrire, et une API JSON pour les lire et les modifier depuis un autre client. Le projet utilise Laravel 13, Blade, SQLite et Pest, sans starter kit : l'authentification, les rôles, les Policies et les Resources sont écrits à la main.
 
-## État actuel (tag lab-08)
+## État actuel (tag lab-08b)
 
 - `GET /api/categories` et `GET /api/categories/{category}`, avec le nombre d'articles publiés de chaque catégorie.
+- `GET /api/tags` et `GET /api/tags/{tag}`, avec le nombre d'articles publiés (`posts_count`) de chaque tag.
 - `GET /api/posts?category=<slug>&tag=<slug>` : filtres par catégorie et par tag, comparaison exacte, slug inconnu refusé (422).
 - `POST /api/login` renvoie un jeton Sanctum ; `POST /api/logout` le révoque.
 - `POST`, `PUT/PATCH` et `DELETE /api/posts` protégés par `auth:sanctum`, avec les mêmes Form Requests et la même `PostPolicy` que le site (401, 403 et 422 en JSON).
-- Tests Pest `ApiReadTest` et `ApiWriteTest`.
+- Tests Pest `ApiReadTest`, `ApiWriteTest` et `TagApiTest` : 103 tests et 423 assertions, tous verts.
 
 ## Fonctionnalités
 
@@ -276,6 +277,18 @@ Back-office des catégories et des tags, messages de validation en français, pa
 ![Postman : POST /api/posts avec un jeton Bearer, onglet Body, réponse 201 Created](screenshots/s14-postman-201.png)
 
 ![Postman : PUT sur l'article d'un autre auteur, réponse 403](screenshots/s14-postman-403.png)
+
+### Session 15
+
+L'API des tags est en lecture seule et suit le contrat des catégories ; le filtre `?tag=` et les tests de l'API sont couverts par Pest.
+
+![Routes de l'API, dont GET /api/tags et GET /api/tags/{tag}](screenshots/s15-route-list.png)
+
+![Réponse 200 de GET /api/tags, avec une clé data et un posts_count par tag](screenshots/s15-api-tags.png)
+
+![Réponse 404 de GET /api/tags/999999, avec la clé message](screenshots/s15-api-tag-404.png)
+
+![Tests Pest : 17 tests de l'API et 103 tests au total, tous verts](screenshots/s15-tests.png)
 
 ## Choix d'architecture
 
